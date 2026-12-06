@@ -1,0 +1,23 @@
+<mat-card>
+    <mat-spinner *ngIf="isLoading" class="center"></mat-spinner>
+    <mat-card-content>
+        <form  *ngIf="!isLoading" (submit)="onSignup(signupForm)" #signupForm="ngForm">
+            <div class="row">
+                <div class="col-md-12">
+                    <mat-form-field class="w-100">
+                        <input type="email" matInput  placeholder="Email" #emailInput="ngModel" name="email" ngModel required email>
+                        <mat-error *ngIf="emailInput.invalid">Please enter valid email  </mat-error>
+                    </mat-form-field>
+                </div>
+                <div class="col-md-12">
+                    <mat-form-field class="w-100">
+                        <input type="password" matInput  placeholder="Password" #passwordInput="ngModel" name="password" ngModel required>
+                        <mat-error *ngIf="passwordInput.invalid">Please enter valid password  </mat-error>
+                    </mat-form-field>
+                </div>
+            </div>
+            <button mat-raised-button color="accent" type="submit" *ngIf="!isLoading">Sign Up</button>
+           
+        </form>
+    </mat-card-content>
+</mat-card>
